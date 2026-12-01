@@ -1,0 +1,175 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Circulant Even Cycle Decompositions and r = 1 Resolution of Diko-Mazak Conjecture 5
+  description: >-
+    Lean 4.35.0 formalization resolving the complete r = 1 case of Conjecture 5 of Alex Diko and
+    Jan Mazak (arXiv:2611.41240v1, Section 8), proving the odd-order parity obstructions of
+    Proposition 18, and establishing 4r-regular invertible and prime-order circulant ecd-index
+    theorems via a universal third-class support bound of 8 and rotation merging. The eight
+    compared theorems in Challenge.lean establish: (1) connectivity of simple 4-regular circulants
+    C_n(a, b) iff gcd(n, gcd(a, b)) = 1; (2)-(4) complete r = 1 classification showing every
+    connected odd-order simple 4-regular circulant is either C_5(1, 2) (isomorphic to K_5, with
+    ecdIndex = top) or satisfies n >= 7 and ecdIndex = 3; (5)-(6) Proposition 18 odd-order
+    obstructions (no ecd for (4r + 2)-regular circulants, and ecdIndex >= 2r + 1 for 4r-regular
+    circulants); and (7)-(8) exact ecdIndex = 2r + 1 for 4r-regular odd-order circulants with
+    n >= 7 and 64 * (r - 1) < n whose 2r generators are coprime to n (and unconditionally for
+    prime order p >= 7 with 64 * (r - 1) < p). Full Conjecture 5 for r >= 2 (small orders
+    n <= 64 * (r - 1) and non-invertible generators) remains open.
+  authors:
+  - tomato414941
+  license: MIT
+  responsible_maintainers:
+  - tomato414941
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C70
+  - 05C38
+  - 05C25
+sources:
+- title: >-
+    Complete r = 1 resolution of Diko-Mazak Conjecture 5, universal support-8 invertible 4-regular
+    circulant 3-ecd colourings, and 4r-regular invertible and prime-order rotation-merging theorems
+  type: original-proof
+  relationship: other
+  note: >-
+    Constructive proof combining three closed-form O(1)-support 3-ecd colourings for normalized
+    invertible 4-regular odd-order circulants C_n(1, S) (third-class support <= 8 in all cases,
+    extending the 3-ecd and index-3 conclusion of Theorem 19 to all invertible pairs of either
+    parity), a twisted-torus isomorphism C_n(a, b) ~= T(L, d, s) with five closed-form 3-ecd
+    colourings covering all non-invertible regimes, and rotation merging via a ZMod n
+    disjoint-translate pigeonhole lemma for 4r-regular invertible and prime-order circulants.
+    Prior-art check on 2026-12-01 across 8 venues (arXiv, OpenAlex, Palomar, LeftToSolve, GitHub
+    issues/repositories/code, upstream PRs/issues) returned arXiv:2611.41240v1 and unrelated hits,
+    finding no prior proof or Lean 4 formalization of the full r = 1 case of Conjecture 5 or the
+    4r-regular invertible and prime-order theorems; global novelty beyond searched indexed sources
+    as of 2026-12-01 is not claimed.
+- title: Even cycle decompositions of small regular graphs
+  authors:
+  - Alex Diko
+  - Jan Mazak
+  id: https://arxiv.org/abs/2611.41240v1
+  type: paper
+  location: >-
+    Section 2 (Proposition 2, Proposition 4) and Section 8 (Proposition 18, Theorem 19, Theorem 20,
+    Lemma 21, Corollary 24, Conjecture 5)
+  relationship: background
+  note: >-
+    Defines even cycle decompositions, k-ecds, and the ecd index, establishes the local colouring
+    characterization (Proposition 2) and odd-order obstructions (Propositions 4 and 18), resolves
+    only the same-parity invertible r = 1 case (Theorem 19) and C_n(1, 2), C_n(1, 3) (Theorem 20),
+    proves rotation merging (Lemma 21) and Corollary 24 for support <= 6, and poses Conjecture 5.
+related_formalizations:
+- id: https://github.com/tomato414941/truth-mines/tree/c4a4252442c272b6810f2bbac597b44b30040621/TruthMines/CirculantEvenCycles
+  relationship: adapts
+  note: >-
+    Initial Lean 4.33.1 formalization in the truth-mines repository (commit
+    c4a4252442c272b6810f2bbac597b44b30040621) from which this standalone Lean 4.35.0 module-system
+    package was extracted and adapted for Palomar Comparator verification.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of all eight compared theorems in Challenge.lean
+    using only standard axioms [propext, Classical.choice, Quot.sound]. Completely settles the
+    r = 1 case of Diko-Mazak Conjecture 5, proves Proposition 18 odd-order obstructions, and
+    establishes exact ecdIndex = 2r + 1 for 4r-regular invertible odd-order circulants and
+    prime-order circulants with 64 * (r - 1) < n. Does not resolve Conjecture 5 for r >= 2 at
+    small orders n <= 64 * (r - 1) or for non-invertible generator sets.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      AI-assisted proof construction, Lean 4 formalization, automated independent audit, and port
+      to standalone Lean 4.35.0 module syntax under human supervision.
+  notes: >-
+    Initial proof development, Lean 4 formalization, and automated audit were carried out under
+    supervision of tomato414941, with audit refinements landed in upstream commits
+    8d5646e2ae54cb8a16d3ef4434b34a37ca89ca11 and c4a4252442c272b6810f2bbac597b44b30040621, then
+    extracted and ported to standalone Lean 4.35.0 module syntax for Palomar Comparator
+    verification.
+fidelity:
+  divergences: >-
+    Circulant graphs are defined on vertex set ZMod n with natural-number generators constrained
+    to 0 < x and 2 * x < n so the resulting graph is simple and 2|S|-regular. The ecd index takes
+    values in ENat (ℕ∞), using ⊤ when no ecd exists. In Defs.lean, only the sufficiency direction
+    of Proposition 2 (isKEcdColoring_imp_hasKEcd) is formalized, as it suffices for all upper
+    bounds. In PairPacking.lean, Lemma 21 (circulant_rotation_merging) and the paired-factor
+    generalization of Corollary 24 are stated in their local k-ecd colouring form with an explicit
+    third-class support bound B (instantiated at B = 8 for invertible pairs, giving threshold
+    64 * (r - 1) < n instead of Corollary 24's 36 * (r - 1) for B = 6).
+review:
+  status: agent-reviewed
+  reviewers:
+  - Automated proof and statement-alignment audit against arXiv:2611.41240v1
+  - Standalone packaging, axiom, and Palomar Comparator verification
+  notes: >-
+    No independent human peer review has been performed yet; tomato414941 supervised the workflow
+    as responsible author and maintainer. Automated auditing verified definitions, theorem
+    statements, and proof integrity against arXiv:2611.41240v1. All eight compared theorems are
+    checked by Lean 4.35.0 and verified by Palomar Comparator.
+alignment:
+  namespace: CirculantEvenCycles
+  statements:
+  - source: Connectivity criterion for simple 4-regular circulants C_n(a, b)
+    lean: CirculantEvenCycles.circulantFour_connected_iff_gcd_eq_one
+    module: Challenge
+    status: proved
+    note: >-
+      For 0 < a < b and 2 * b < n, (circulantFour n a b).Connected iff
+      Nat.gcd n (Nat.gcd a b) = 1.
+  - source: Diko-Mazak Conjecture 5 (arXiv:2611.41240v1, Section 8), complete r = 1 classification
+    lean: CirculantEvenCycles.circulantFour_odd_complete_classification
+    module: Challenge
+    status: proved
+    note: >-
+      Every connected simple 4-regular odd-order circulant C_n(a, b) is either C_5(1, 2)
+      (isomorphic to K_5, ecdIndex = top) or has 7 <= n and ecdIndex = 3.
+  - source: Diko-Mazak Conjecture 5, r = 1 case for odd n >= 7 (gcd connectivity hypothesis)
+    lean: CirculantEvenCycles.circulantFour_odd_ecdIndex_eq_three
+    module: Challenge
+    status: proved
+    note: >-
+      For odd n >= 7 with 0 < a < b, 2 * b < n, and gcd(n, gcd(a, b)) = 1,
+      ecdIndex (circulantFour n a b) = 3.
+  - source: Diko-Mazak Conjecture 5, r = 1 case for odd n >= 7 (graph connectivity hypothesis)
+    lean: CirculantEvenCycles.circulantFour_odd_connected_ecdIndex_eq_three
+    module: Challenge
+    status: proved
+    note: >-
+      For odd n >= 7 with 0 < a < b, 2 * b < n, and (circulantFour n a b).Connected,
+      ecdIndex (circulantFour n a b) = 3.
+  - source: Diko-Mazak Proposition 18 (arXiv:2611.41240v1), odd-order (4r + 2)-regular non-existence
+    lean: CirculantEvenCycles.circulant_odd_four_r_plus_two_not_hasEcd
+    module: Challenge
+    status: proved
+    note: >-
+      Every simple (4r + 2)-regular circulant of odd order has an odd number of edges and admits
+      no even cycle decomposition.
+  - source: Diko-Mazak Proposition 4 and Proposition 18, odd-order 4r-regular lower bound
+    lean: CirculantEvenCycles.circulant_odd_four_r_ecdIndex_ge
+    module: Challenge
+    status: proved
+    note: >-
+      Every simple 4r-regular circulant of odd order with 1 <= r has ecdIndex >= 2r + 1.
+  - source: Partial result toward Conjecture 5 for 4r-regular invertible odd-order circulants
+    lean: CirculantEvenCycles.circulant_four_r_invertible_large_ecdIndex
+    module: Challenge
+    status: proved
+    note: >-
+      Every simple 4r-regular circulant of odd order n >= 7 with 64 * (r - 1) < n and all 2r
+      generators coprime to n has ecdIndex = 2r + 1.
+  - source: Partial result toward Conjecture 5 for 4r-regular prime-order circulants
+    lean: CirculantEvenCycles.circulant_four_r_prime_large_ecdIndex
+    module: Challenge
+    status: proved
+    note: >-
+      Every simple 4r-regular circulant of prime order p >= 7 with 64 * (r - 1) < p has
+      ecdIndex = 2r + 1.
+acknowledgements: Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator).

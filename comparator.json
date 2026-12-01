@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CirculantEvenCycles.circulantFour_connected_iff_gcd_eq_one",
+    "CirculantEvenCycles.circulantFour_odd_complete_classification",
+    "CirculantEvenCycles.circulantFour_odd_ecdIndex_eq_three",
+    "CirculantEvenCycles.circulantFour_odd_connected_ecdIndex_eq_three",
+    "CirculantEvenCycles.circulant_odd_four_r_plus_two_not_hasEcd",
+    "CirculantEvenCycles.circulant_odd_four_r_ecdIndex_ge",
+    "CirculantEvenCycles.circulant_four_r_invertible_large_ecdIndex",
+    "CirculantEvenCycles.circulant_four_r_prime_large_ecdIndex"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

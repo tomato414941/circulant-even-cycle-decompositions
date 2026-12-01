@@ -1,0 +1,27 @@
+{
+  "title": "Circulant Even Cycle Decompositions and r = 1 Resolution of Diko-Mazak Conjecture 5 (Lean 4)",
+  "description": "Machine-checked Lean 4.35.0 formalization resolving the complete r = 1 case of Conjecture 5 of Alex Diko and Jan Mazak (arXiv:2611.41240v1, Section 8): every connected simple 4-regular circulant graph of odd order is either C_5(1, 2) (isomorphic to K_5, admitting no even cycle decomposition) or has order n >= 7 and ecd index 3. Also formalizes the odd-order parity obstructions of Proposition 18, a universal third-class support bound of 8 for invertible 4-regular odd-order circulants, and exact ecd index 2r + 1 for 4r-regular invertible odd-order circulants and prime-order circulants with 64 * (r - 1) < n, using only standard Lean axioms.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "tomato414941"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "even cycle decomposition",
+    "ecd index",
+    "circulant graphs",
+    "twisted torus",
+    "graph decomposition"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://arxiv.org/abs/2611.41240",
+      "relation": "cites",
+      "scheme": "url"
+    }
+  ]
+}
